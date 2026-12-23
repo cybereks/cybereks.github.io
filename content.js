@@ -44,6 +44,20 @@ const CONTENT = {
     ],
   },
 
+  // Что я сейчас учу: percent от 0 до 100
+  learning: [
+    { name: "Python", percent: 30 },
+    {
+      name: {
+        ru: "Cisco, системное администрирование",
+        en: "Cisco, system administration",
+        uz: "Cisco, tizim administratorligi",
+      },
+      percent: 20,
+    },
+    { name: { ru: "Английский язык", en: "English", uz: "Ingliz tili" }, percent: 10 },
+  ],
+
   projects: [
     {
       title: {
@@ -62,11 +76,11 @@ const CONTENT = {
         uz: "React va Vite saytidan, Node.js serveridan va MySQL maʼlumotlar bazasidan iborat. Mahsulot va turkumlar katalogi, savat va buyurtma rasmiylashtiruvi, hamda turli huquqli ega, administrator, sotuvchi va xaridor rollari.",
       },
       result: {
-        ru: "Магазин опубликован на домене stand.uz. Я продолжаю его развивать.",
-        en: "The store is published at stand.uz. I keep developing it.",
-        uz: "Doʻkon stand.uz domenida eʼlon qilingan. Uni rivojlantirishda davom etyapman.",
+        ru: "Скоро откроется на stand.uz. Я продолжаю его развивать.",
+        en: "Opening soon at stand.uz. I keep developing it.",
+        uz: "Tez orada stand.uz domenida ochiladi. Uni rivojlantirishda davom etyapman.",
       },
-      link: "https://stand.uz/",
+      link: "", // когда магазин заработает, вписать "https://stand.uz/"
     },
     {
       title: {
@@ -333,7 +347,7 @@ const UI = {
   ru: {
     page: "портфолио", ai: "Разработка с ИИ",
     byte: { label: "Погладить котика BYTE", hello: "Погладь меня!", pet: "Мур!", sulk: "Всё, я обиделся", eat: "Ням!", sleep: "Zzz", wake: "Я не спал!", code: "Пишу код" }, educationNav: "Учёба", skip: "Перейти к содержанию", contactMe: "Связаться со мной", close: "Закрыть", hash: "Узор SHA-256",
-    about: "Обо мне", projects: "Проекты", uniProjects: "Проекты, сделанные в университете", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
+    about: "Обо мне", learning: "Что я учу", projects: "Проекты", uniProjects: "Проекты, сделанные в университете", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
     problem: "Задача", work: "Что сделано", result: "Результат", open: "Открыть проект", request: "Запросить файл",
     requestMail: "Здравствуйте, Камрон!\n\nПрошу прислать файл проекта.\n\nКто я:\nЗачем нужен файл:\n",
     sealLabel: "Текст, из которого построен узор",
@@ -342,7 +356,7 @@ const UI = {
   en: {
     page: "portfolio", ai: "Building with AI",
     byte: { label: "Pet BYTE the cat", hello: "Pet me!", pet: "Purr!", sulk: "Hmph, I'm upset", eat: "Yum!", sleep: "Zzz", wake: "I wasn't asleep!", code: "Coding" }, educationNav: "Education", skip: "Skip to content", contactMe: "Contact me", close: "Close", hash: "SHA-256 pattern",
-    about: "About me", projects: "Projects", uniProjects: "University projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
+    about: "About me", learning: "What I am learning", projects: "Projects", uniProjects: "University projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
     problem: "Problem", work: "What I did", result: "Result", open: "Open project", request: "Request the file",
     requestMail: "Hello Kamron,\n\nPlease send me the project file.\n\nWho I am:\nWhy I need the file:\n",
     sealLabel: "Text that draws this pattern",
@@ -351,7 +365,7 @@ const UI = {
   uz: {
     page: "portfolio", ai: "AI bilan dasturlash",
     byte: { label: "BYTE mushukchani silash", hello: "Meni sila!", pet: "Mirr!", sulk: "Boʻldi, arazladim", eat: "Mazali!", sleep: "Zzz", wake: "Uxlamagandim!", code: "Kod yozyapman" }, educationNav: "Taʼlim", skip: "Asosiy qismga oʻtish", contactMe: "Men bilan bogʻlanish", close: "Yopish", hash: "SHA-256 naqshi",
-    about: "Men haqimda", projects: "Loyihalar", uniProjects: "Universitetda qilingan loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
+    about: "Men haqimda", learning: "Nimalarni oʻrganyapman", projects: "Loyihalar", uniProjects: "Universitetda qilingan loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
     problem: "Muammo", work: "Nima qilindi", result: "Natija", open: "Loyihani ochish", request: "Faylni soʻrash",
     requestMail: "Assalomu alaykum, Kamron!\n\nLoyiha faylini yuborishingizni soʻrayman.\n\nMen kimman:\nFayl nima uchun kerak:\n",
     sealLabel: "Naqsh shu matndan chizilgan",

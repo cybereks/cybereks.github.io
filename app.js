@@ -152,6 +152,14 @@ function render() {
     return el("li", "", img, x.name);
   }));
 
+  $("learning").hidden = !CONTENT.learning.length;
+  $("learningList").replaceChildren(...CONTENT.learning.map((x) => {
+    const fill = el("i"), track = el("span", "track", fill);
+    fill.style.width = clamp(x.percent, 0, 100) + "%";
+    track.setAttribute("aria-hidden", "true"); // процент рядом написан текстом
+    return el("li", "", el("span", "", rich(x.name)), track, el("span", "percent", x.percent + "%"));
+  }));
+
   for (const [key, list] of [["projects", "projectList"], ["uniProjects", "uniProjectList"]]) {
     $(key).hidden = !CONTENT[key].length;
     $(list).replaceChildren(...CONTENT[key].map((p, i) => {
