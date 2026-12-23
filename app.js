@@ -164,6 +164,12 @@ function render() {
         a.classList.add("button");
         text.append(a);
       }
+      if (p.request) {
+        const mail = (s) => encodeURIComponent(s.replace(/\n/g, "\r\n"));
+        const a = link(`mailto:${p.request}?subject=${mail(plain(p.title))}&body=${mail(ui.requestMail)}`, ui.request);
+        a.classList.add("button");
+        text.append(a);
+      }
       const box = el("div", "case", text);
       if (p.image) {
         const img = el("img");
