@@ -121,6 +121,35 @@ const CONTENT = {
     },
   ],
 
+  // Проекты, сделанные в университете: такой же формат, как в projects
+  uniProjects: [
+    {
+      title: {
+        ru: "Контроль сети: симуляция IDS и IPS",
+        en: "Network control: an IDS and IPS simulation",
+        uz: "Tarmoq nazorati: IDS va IPS simulyatsiyasi",
+      },
+      problem: {
+        ru: "Наглядно показать, чем отличаются системы обнаружения (IDS) и предотвращения (IPS) вторжений.",
+        en: "Show clearly how intrusion detection (IDS) and intrusion prevention (IPS) systems differ.",
+        uz: "Hujumlarni aniqlash (IDS) va ularning oldini olish (IPS) tizimlari farqini koʻrgazmali tushuntirish.",
+      },
+      work: {
+        ru: "Учебная веб-симуляция: посетитель выбирает режим IDS или IPS и запускает условную атаку. График показывает число запросов в секунду и порог обнаружения, специалист получает предупреждение, а события попадают в журнал. В режиме IPS подозрительный поток условно блокируется.",
+        en: "An educational web simulation: the visitor picks IDS or IPS mode and starts a simulated attack. A chart shows requests per second and the detection threshold, the specialist gets an alert, and events go to a log. In IPS mode the suspicious traffic is blocked in the simulation.",
+        uz: "Oʻquv veb-simulyatsiya: foydalanuvchi IDS yoki IPS rejimini tanlab, shartli hujumni boshlaydi. Grafik soniyadagi soʻrovlar soni va aniqlash chegarasini koʻrsatadi, mutaxassisga ogohlantirish keladi, hodisalar jurnalga yoziladi. IPS rejimida shubhali oqim shartli ravishda toʻsiladi.",
+      },
+      result: {
+        ru: "Симуляция работает в браузере, интерфейс на узбекском языке. Настоящих атак она не выполняет.",
+        en: "The simulation runs in the browser, with an interface in Uzbek. It performs no real attacks.",
+        uz: "Simulyatsiya brauzerda ishlaydi, interfeysi oʻzbek tilida. Haqiqiy hujumlar amalga oshirilmaydi.",
+      },
+      image: "ids-ips.webp",
+      screenshot: true,
+      link: "https://ids-ips-tarmoq-nazorati.heroicmalt32.chatgpt.site/",
+    },
+  ],
+
   // Учёба, курсы, олимпиады, награды: новые сверху
   education: [
     {
@@ -156,7 +185,7 @@ const UI = {
   ru: {
     page: "портфолио", ai: "Разработка с ИИ",
     byte: { label: "Погладить котика BYTE", hello: "Погладь меня!", pet: "Мур!", sulk: "Всё, я обиделся", eat: "Ням!", sleep: "Zzz", wake: "Я не спал!", code: "Пишу код" }, educationNav: "Учёба", skip: "Перейти к содержанию", contactMe: "Связаться со мной", close: "Закрыть", hash: "Узор SHA-256",
-    about: "Обо мне", projects: "Проекты", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
+    about: "Обо мне", projects: "Проекты", uniProjects: "Проекты, сделанные в университете", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
     problem: "Задача", work: "Что сделано", result: "Результат", open: "Открыть проект",
     sealLabel: "Текст, из которого построен узор",
     sealHint: "Такие узоры защищают дипломы и банкноты от подделки. Этот построен из хеша SHA-256: измените одну букву, и он станет другим.",
@@ -164,7 +193,7 @@ const UI = {
   en: {
     page: "portfolio", ai: "Building with AI",
     byte: { label: "Pet BYTE the cat", hello: "Pet me!", pet: "Purr!", sulk: "Hmph, I'm upset", eat: "Yum!", sleep: "Zzz", wake: "I wasn't asleep!", code: "Coding" }, educationNav: "Education", skip: "Skip to content", contactMe: "Contact me", close: "Close", hash: "SHA-256 pattern",
-    about: "About me", projects: "Projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
+    about: "About me", projects: "Projects", uniProjects: "University projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
     problem: "Problem", work: "What I did", result: "Result", open: "Open project",
     sealLabel: "Text that draws this pattern",
     sealHint: "Patterns like this protect diplomas and banknotes from forgery. This one is drawn from a SHA-256 hash: change one letter and it becomes a different pattern.",
@@ -172,7 +201,7 @@ const UI = {
   uz: {
     page: "portfolio", ai: "AI bilan dasturlash",
     byte: { label: "BYTE mushukchani silash", hello: "Meni sila!", pet: "Mirr!", sulk: "Boʻldi, arazladim", eat: "Mazali!", sleep: "Zzz", wake: "Uxlamagandim!", code: "Kod yozyapman" }, educationNav: "Taʼlim", skip: "Asosiy qismga oʻtish", contactMe: "Men bilan bogʻlanish", close: "Yopish", hash: "SHA-256 naqshi",
-    about: "Men haqimda", projects: "Loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
+    about: "Men haqimda", projects: "Loyihalar", uniProjects: "Universitetda qilingan loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
     problem: "Muammo", work: "Nima qilindi", result: "Natija", open: "Loyihani ochish",
     sealLabel: "Naqsh shu matndan chizilgan",
     sealHint: "Bunday naqshlar diplom va banknotlarni qalbakilashtirishdan himoya qiladi. Bu naqsh SHA-256 xeshidan chizilgan: bitta harfni oʻzgartiring, naqsh butunlay boshqacha boʻladi.",

@@ -152,29 +152,31 @@ function render() {
     return el("li", "", img, x.name);
   }));
 
-  $("projects").hidden = !CONTENT.projects.length;
-  $("projectList").replaceChildren(...CONTENT.projects.map((p, i) => {
-    const d = el("details", "",
-      el("summary", "", el("span", "num", String(i + 1).padStart(2, "0")), el("h3", "", rich(p.title)), el("span", "sign")),
-      rows(["problem", "work", "result"].filter((k) => p[k]).map((k) => [ui[k], rich(p[k])])));
-    const text = el("div", "", d.lastChild);
-    if (p.link) {
-      const a = link(p.link, ui.open);
-      a.classList.add("button");
-      text.append(a);
-    }
-    const box = el("div", "case", text);
-    if (p.image) {
-      const img = el("img");
-      img.src = p.image;
-      img.alt = plain(p.title);
-      if (p.screenshot) box.classList.add("wide");
-      box.append(img);
-    }
-    d.append(box);
-    d.open = i === 0;
-    return d;
-  }));
+  for (const [key, list] of [["projects", "projectList"], ["uniProjects", "uniProjectList"]]) {
+    $(key).hidden = !CONTENT[key].length;
+    $(list).replaceChildren(...CONTENT[key].map((p, i) => {
+      const d = el("details", "",
+        el("summary", "", el("span", "num", String(i + 1).padStart(2, "0")), el("h3", "", rich(p.title)), el("span", "sign")),
+        rows(["problem", "work", "result"].filter((k) => p[k]).map((k) => [ui[k], rich(p[k])])));
+      const text = el("div", "", d.lastChild);
+      if (p.link) {
+        const a = link(p.link, ui.open);
+        a.classList.add("button");
+        text.append(a);
+      }
+      const box = el("div", "case", text);
+      if (p.image) {
+        const img = el("img");
+        img.src = p.image;
+        img.alt = plain(p.title);
+        if (p.screenshot) box.classList.add("wide");
+        box.append(img);
+      }
+      d.append(box);
+      d.open = i === 0;
+      return d;
+    }));
+  }
 
   $("about").hidden = !CONTENT.about.length;
   $("about").style.setProperty("--count", CONTENT.about.length);
