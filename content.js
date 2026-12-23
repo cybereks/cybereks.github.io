@@ -5,9 +5,9 @@
 const CONTENT = {
   name: { ru: "Камрон Эргашев", en: "Kamron Ergashev", uz: "Kamron Ergashev" },
 
-  // Фото для куба на первом экране: положи файл рядом с index.html и впиши имя, например "photo.png".
-  // Лучше всего PNG с прозрачным фоном. Пока пусто, в кубе узор из SHA-256 твоего имени.
-  photo: "photo.png",
+  // Фото для куба на первом экране: положи файл рядом с index.html и впиши имя, например "photo.webp".
+  // Лучше всего горизонтальное фото 4:3. Пока пусто, в кубе узор из SHA-256 твоего имени.
+  photo: "photo.webp",
 
   lead: {
     ru: "AI-разработчик и студент информационной безопасности",
@@ -348,6 +348,7 @@ const UI = {
     page: "портфолио", ai: "Разработка с ИИ",
     byte: { label: "Погладить котика BYTE", hello: "Погладь меня!", pet: "Мур!", sulk: "Всё, я обиделся", eat: "Ням!", sleep: "Zzz", wake: "Я не спал!", code: "Пишу код" }, educationNav: "Учёба", skip: "Перейти к содержанию", contactMe: "Связаться со мной", close: "Закрыть", hash: "Узор SHA-256",
     about: "Обо мне", learning: "Что я учу", projects: "Проекты", uniProjects: "Проекты, сделанные в университете", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
+    footer: "Это портфолио сделано для себя. Такого шаблона больше нигде нет.",
     problem: "Задача", work: "Что сделано", result: "Результат", open: "Открыть проект", request: "Запросить файл",
     requestMail: "Здравствуйте, Камрон!\n\nПрошу прислать файл проекта.\n\nКто я:\nЗачем нужен файл:\n",
     sealLabel: "Текст, из которого построен узор",
@@ -357,6 +358,7 @@ const UI = {
     page: "portfolio", ai: "Building with AI",
     byte: { label: "Pet BYTE the cat", hello: "Pet me!", pet: "Purr!", sulk: "Hmph, I'm upset", eat: "Yum!", sleep: "Zzz", wake: "I wasn't asleep!", code: "Coding" }, educationNav: "Education", skip: "Skip to content", contactMe: "Contact me", close: "Close", hash: "SHA-256 pattern",
     about: "About me", learning: "What I am learning", projects: "Projects", uniProjects: "University projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
+    footer: "I made this portfolio for myself. You will not find this template anywhere else.",
     problem: "Problem", work: "What I did", result: "Result", open: "Open project", request: "Request the file",
     requestMail: "Hello Kamron,\n\nPlease send me the project file.\n\nWho I am:\nWhy I need the file:\n",
     sealLabel: "Text that draws this pattern",
@@ -366,6 +368,7 @@ const UI = {
     page: "portfolio", ai: "AI bilan dasturlash",
     byte: { label: "BYTE mushukchani silash", hello: "Meni sila!", pet: "Mirr!", sulk: "Boʻldi, arazladim", eat: "Mazali!", sleep: "Zzz", wake: "Uxlamagandim!", code: "Kod yozyapman" }, educationNav: "Taʼlim", skip: "Asosiy qismga oʻtish", contactMe: "Men bilan bogʻlanish", close: "Yopish", hash: "SHA-256 naqshi",
     about: "Men haqimda", learning: "Nimalarni oʻrganyapman", projects: "Loyihalar", uniProjects: "Universitetda qilingan loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
+    footer: "Bu portfolioni oʻzim uchun yaratganman. Bunday shablon boshqa hech qayerda yoʻq.",
     problem: "Muammo", work: "Nima qilindi", result: "Natija", open: "Loyihani ochish", request: "Faylni soʻrash",
     requestMail: "Assalomu alaykum, Kamron!\n\nLoyiha faylini yuborishingizni soʻrayman.\n\nMen kimman:\nFayl nima uchun kerak:\n",
     sealLabel: "Naqsh shu matndan chizilgan",

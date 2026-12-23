@@ -263,6 +263,9 @@ async function seal() {
 function wire(mx, my) {
   const W = 439, H = 329, p = 40, x = p - mx * 26, y = p * 0.75 - my * 20;
   const w = W - p * 2, h = H - p * 1.5;
+  // Фото стоит на задней грани и двигается вместе с ней
+  $("cube").style.setProperty("--x", x / 440 * 100 + "%");
+  $("cube").style.setProperty("--y", y / 330 * 100 + "%");
   let path = $("wire").firstChild;
   if (!path) $("wire").append(path = document.createElementNS(SVG, "path"));
   path.setAttribute("d", `M1 1H${W}V${H}H1ZM${x} ${y}h${w}v${h}h${-w}ZM1 1L${x} ${y}M${W} 1L${x + w} ${y}M${W} ${H}L${x + w} ${y + h}M1 ${H}L${x} ${y + h}`);
