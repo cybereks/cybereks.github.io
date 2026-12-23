@@ -47,6 +47,52 @@ const CONTENT = {
   projects: [
     {
       title: {
+        ru: "STAND TRADE, интернет-магазин",
+        en: "STAND TRADE, an online store",
+        uz: "STAND TRADE, onlayn doʻkon",
+      },
+      problem: {
+        ru: "Сделать интернет-магазин компьютерной техники с каталогом, ролями сотрудников и оформлением заказов.",
+        en: "Build an online computer store with a catalogue, staff roles and order checkout.",
+        uz: "Katalog, xodim rollari va buyurtma rasmiylashtiruvi bilan kompyuter texnikasi onlayn doʻkonini qilish.",
+      },
+      work: {
+        ru: "Сайт на React и Vite, сервер на Node.js, база данных MySQL. Каталог товаров и категорий, корзина и оформление заказа, роли владельца, администратора, продавца и покупателя с разными правами.",
+        en: "A React and Vite site, a Node.js server and a MySQL database. A catalogue of products and categories, a cart and checkout, and the roles of owner, administrator, seller and buyer with different rights.",
+        uz: "React va Vite saytidan, Node.js serveridan va MySQL maʼlumotlar bazasidan iborat. Mahsulot va turkumlar katalogi, savat va buyurtma rasmiylashtiruvi, hamda turli huquqli ega, administrator, sotuvchi va xaridor rollari.",
+      },
+      result: {
+        ru: "Магазин опубликован на домене stand.uz. Я продолжаю его развивать.",
+        en: "The store is published at stand.uz. I keep developing it.",
+        uz: "Doʻkon stand.uz domenida eʼlon qilingan. Uni rivojlantirishda davom etyapman.",
+      },
+      link: "https://stand.uz/",
+    },
+    {
+      title: {
+        ru: "Бот поддержки STAND TRADE",
+        en: "STAND TRADE support bot",
+        uz: "STAND TRADE qoʻllab-quvvatlash boti",
+      },
+      problem: {
+        ru: "Дать покупателям задавать вопросы прямо в Telegram, а сотрудникам — быстро на них отвечать.",
+        en: "Let customers ask questions right in Telegram and let staff answer them quickly.",
+        uz: "Xaridorlarga savollarni toʻgʻridan-toʻgʻri Telegramda berish, xodimlarga esa ularga tez javob berish imkonini berish.",
+      },
+      work: {
+        ru: "Telegram-бот на Node.js и grammY. Покупатель выбирает тему вопроса, и создаётся обращение с номером. Оператор отвечает, может передать обращение другому и видит историю переписки. Интерфейс на русском, узбекском и английском.",
+        en: "A Telegram bot on Node.js and grammY. The customer picks a topic and a numbered ticket is created. An operator replies, can hand the ticket to someone else and sees the message history. The interface is in Russian, Uzbek and English.",
+        uz: "Node.js va grammY asosidagi Telegram bot. Xaridor savol mavzusini tanlaydi va raqamli murojaat yaratiladi. Operator javob beradi, murojaatni boshqasiga uzatishi va yozishmalar tarixini koʻrishi mumkin. Interfeys rus, oʻzbek va ingliz tillarida.",
+      },
+      result: {
+        ru: "Внутренний рабочий инструмент STAND TRADE. Связан с магазином, данные покупателей и заказов берутся из него.",
+        en: "An internal tool for STAND TRADE. It connects to the store and reads customer and order data from it.",
+        uz: "STAND TRADE uchun ichki ish vositasi. Doʻkon bilan bogʻlangan, xaridor va buyurtma maʼlumotlari undan olinadi.",
+      },
+      link: "",
+    },
+    {
+      title: {
         ru: "BYTE, виртуальный котик для компьютера",
         en: "BYTE, a virtual desktop cat",
         uz: "BYTE, kompyuterdagi virtual mushukcha",
