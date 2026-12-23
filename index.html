@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Камрон Эргашев, портфолио</title>
+<meta name="description" content="AI-разработчик и студент информационной безопасности">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-ui="skip"></a>
+<header class="top" id="top">
+  <nav id="nav"></nav>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+</header>
+<main id="main">
+  <section class="hero" id="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <p class="lead" id="lead"></p>
+    <h1 id="name"></h1>
+    <div class="cube" id="cube">
+      <svg id="wire" viewBox="0 0 440 330" aria-hidden="true"></svg>
+      <svg id="rosette" viewBox="-460 -460 920 920" aria-hidden="true"></svg>
+      <span class="ext" aria-hidden="true">.sha256</span>
+    </div>
+    <a class="button" id="contactMe" href="#desktop" data-ui="contactMe"></a>
+  </section>
+
+  <section class="ai" id="ai">
+    <h2 data-ui="ai"></h2>
+    <p id="aiText"></p>
+    <ul id="tools"></ul>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 data-ui="projects"></h2>
+    <div id="projectList"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="stage">
+      <canvas id="lock" aria-hidden="true"></canvas>
+      <h2 data-ui="about"></h2>
+      <div class="phrases" id="phrases"></div>
+      <div class="steps" id="steps" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="desktop" id="desktop">
+    <canvas id="wall" width="320" height="180" aria-hidden="true"></canvas>
+    <button class="byte" id="byte" type="button">
+      <span class="bubble" id="bubble" hidden></span>
+      <span class="facing"><img src="byte.png" alt="" width="440" height="640" draggable="false"></span>
+    </button>
+    <div class="icons" id="icons"></div>
+    <div id="windows"></div>
+  </section>
+</main>
+<div class="crt" aria-hidden="true"></div>
+<noscript><p class="noscript">Включите JavaScript. Please enable JavaScript. JavaScript-ni yoqing.</p></noscript>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

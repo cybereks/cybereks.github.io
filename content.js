@@ -1,0 +1,130 @@
+/* ВСЕ ТЕКСТЫ САЙТА ЗДЕСЬ.
+   [Квадратные скобки] = место, которое нужно заполнить: на сайте оно подсвечено.
+   ru / en / uz = три языка. Если строка одинаковая везде, можно писать просто "текст".
+   Лишний проект или строку можно удалить; пустой раздел не показывается. */
+const CONTENT = {
+  name: { ru: "Камрон Эргашев", en: "Kamron Ergashev", uz: "Kamron Ergashev" },
+
+  // Фото для куба на первом экране: положи файл рядом с index.html и впиши имя, например "photo.png".
+  // Лучше всего PNG с прозрачным фоном. Пока пусто, в кубе узор из SHA-256 твоего имени.
+  photo: "photo.png",
+
+  lead: {
+    ru: "AI-разработчик и студент информационной безопасности",
+    en: "AI developer and information security student",
+    uz: "AI dasturchi va axborot xavfsizligi talabasi",
+  },
+
+  // Короткие фразы: появляются по одной при прокрутке синего экрана
+  about: [
+    {
+      ru: "Пробую разные направления: защиту сетей, безопасность веб-приложений, криптографию.",
+      en: "I am exploring network defence, web application security and cryptography.",
+      uz: "Turli yoʻnalishlarni sinab koʻryapman: tarmoq himoyasi, veb-ilovalar xavfsizligi, kriptografiya.",
+    },
+    {
+      ru: "Хочу понять, где смогу принести больше пользы, поэтому учусь на практике, через проекты.",
+      en: "I want to find where I can be most useful, so I learn by building projects.",
+      uz: "Qayerda koʻproq foyda keltira olishimni bilish uchun loyihalar orqali amalda oʻrganyapman.",
+    },
+  ],
+
+  // ИИ-инструменты: логотипы лежат в папке logos
+  ai: {
+    text: {
+      ru: "Умею работать с ИИ-инструментами и использую их в разработке.",
+      en: "I know how to work with AI tools and use them in development.",
+      uz: "Sunʼiy intellekt vositalari bilan ishlay olaman va ulardan dasturlashda foydalanaman.",
+    },
+    tools: [
+      { name: "Codex", logo: "logos/codex.svg" },
+      { name: "Claude", logo: "logos/claude.svg" },
+      { name: "DeepSeek", logo: "logos/deepseek.svg" },
+      { name: "Antigravity", logo: "logos/antigravity.svg" },
+    ],
+  },
+
+  projects: [
+    {
+      title: {
+        ru: "BYTE, виртуальный котик для компьютера",
+        en: "BYTE, a virtual desktop cat",
+        uz: "BYTE, kompyuterdagi virtual mushukcha",
+      },
+      problem: {
+        ru: "Сделать маленького виртуального спутника, который живёт на рабочем столе и реагирует на человека.",
+        en: "Create a small virtual companion that lives on the desktop and reacts to people.",
+        uz: "Ish stolida yashaydigan va insonga javob qaytaradigan kichik virtual hamroh yaratish.",
+      },
+      work: {
+        ru: "Пиксельный котик в чёрном худи гуляет по экрану, радуется, когда его гладят, и обижается, если нажимать слишком часто. Он отдыхает в коробке, ест рыбу и засыпает, а разбудить его можно одной кнопкой. Версия для Windows работает на Python.",
+        en: "A pixel-art cat in a black hoodie walks around the screen, enjoys being petted and sulks if clicked too often. It rests in its box, eats fish and falls asleep, and one button wakes it up. The Windows version runs on Python.",
+        uz: "Qora hudili pixel-art mushukcha ekranda sayr qiladi, silansa quvonadi, koʻp bosilsa arazlaydi. U qutisida dam oladi, baliq yeydi va uxlaydi, bir tugma bilan uni uygʻotish mumkin. Windows versiyasi Python yordamida ishlaydi.",
+      },
+      result: {
+        ru: "Готовы первые тестовые версии для Windows и Chrome. Сейчас развиваю движения, эмоции и возможности котика и собираю отзывы.",
+        en: "The first test versions for Windows and Chrome are ready. I am now developing the cat's movements, emotions and abilities, and collecting feedback.",
+        uz: "Windows va Chrome uchun dastlabki sinov versiyalari tayyor. Hozir mushukchaning harakatlari, hissiyotlari va imkoniyatlarini rivojlantiryapman hamda fikr-mulohazalar yigʻyapman.",
+      },
+      image: "byte.png",
+      link: "", // например "https://github.com/логин/проект" или ссылка на канал
+    },
+  ],
+
+  // Учёба, курсы, олимпиады, награды: новые сверху
+  education: [
+    {
+      when: "2026",
+      what: {
+        ru: "Британская программа, направление «Информационная безопасность»",
+        en: "British programme, Information Security",
+        uz: "Britaniya dasturi, Axborot xavfsizligi yoʻnalishi",
+      },
+    },
+  ],
+
+  // Для грантовой комиссии: чему хочешь научиться и что это даст другим
+  goals: [
+    {
+      ru: "Хочу стать сильным специалистом в своей профессии, информационной безопасности.",
+      en: "I want to become a strong professional in my field, information security.",
+      uz: "Oʻz kasbim, axborot xavfsizligi boʻyicha yetuk mutaxassis boʻlmoqchiman.",
+    },
+  ],
+
+  // Всё, что здесь написано, после публикации увидит любой человек.
+  contacts: [
+    { label: "GitHub", text: "github.com/cybereks", link: "https://github.com/cybereks" },
+    { label: { ru: "Почта", en: "Email", uz: "Pochta" }, text: "ergasevkamran@gmail.com", link: "mailto:ergasevkamran@gmail.com" },
+    // Чтобы убрать телефон с сайта, удали следующую строку
+    { label: { ru: "Телефон", en: "Phone", uz: "Telefon" }, text: "+998 94 567 35 95", link: "tel:+998945673595" },
+  ],
+};
+
+/* Подписи интерфейса */
+const UI = {
+  ru: {
+    page: "портфолио", ai: "Разработка с ИИ",
+    byte: { label: "Погладить котика BYTE", hello: "Погладь меня!", pet: "Мур!", sulk: "Всё, я обиделся", eat: "Ням!", sleep: "Zzz", wake: "Я не спал!" }, educationNav: "Учёба", skip: "Перейти к содержанию", contactMe: "Связаться со мной", close: "Закрыть", hash: "Узор SHA-256",
+    about: "Обо мне", projects: "Проекты", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
+    problem: "Задача", work: "Что сделано", result: "Результат", open: "Открыть проект",
+    sealLabel: "Текст, из которого построен узор",
+    sealHint: "Такие узоры защищают дипломы и банкноты от подделки. Этот построен из хеша SHA-256: измените одну букву, и он станет другим.",
+  },
+  en: {
+    page: "portfolio", ai: "Building with AI",
+    byte: { label: "Pet BYTE the cat", hello: "Pet me!", pet: "Purr!", sulk: "Hmph, I'm upset", eat: "Yum!", sleep: "Zzz", wake: "I wasn't asleep!" }, educationNav: "Education", skip: "Skip to content", contactMe: "Contact me", close: "Close", hash: "SHA-256 pattern",
+    about: "About me", projects: "Projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
+    problem: "Problem", work: "What I did", result: "Result", open: "Open project",
+    sealLabel: "Text that draws this pattern",
+    sealHint: "Patterns like this protect diplomas and banknotes from forgery. This one is drawn from a SHA-256 hash: change one letter and it becomes a different pattern.",
+  },
+  uz: {
+    page: "portfolio", ai: "AI bilan dasturlash",
+    byte: { label: "BYTE mushukchani silash", hello: "Meni sila!", pet: "Mirr!", sulk: "Boʻldi, arazladim", eat: "Mazali!", sleep: "Zzz", wake: "Uxlamagandim!" }, educationNav: "Taʼlim", skip: "Asosiy qismga oʻtish", contactMe: "Men bilan bogʻlanish", close: "Yopish", hash: "SHA-256 naqshi",
+    about: "Men haqimda", projects: "Loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
+    problem: "Muammo", work: "Nima qilindi", result: "Natija", open: "Loyihani ochish",
+    sealLabel: "Naqsh shu matndan chizilgan",
+    sealHint: "Bunday naqshlar diplom va banknotlarni qalbakilashtirishdan himoya qiladi. Bu naqsh SHA-256 xeshidan chizilgan: bitta harfni oʻzgartiring, naqsh butunlay boshqacha boʻladi.",
+  },
+};

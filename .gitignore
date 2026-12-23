@@ -1,0 +1,4 @@
+.claude/
+IMG_*
+*.JPG
+.env*
