@@ -36,7 +36,7 @@ mark { background: var(--mark); color: var(--ink); padding: 0 .15em; box-decorat
 .button:hover { background: var(--ink); }
 
 /* Первый экран */
-.hero { position: relative; overflow: hidden; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 1rem) var(--pad) 2.5rem; display: grid; grid-template: "lead lead lead" auto "first cube last" auto "btn btn btn" auto / minmax(0, 1fr) min(40vw, 74svh) minmax(0, 1fr); align-content: center; align-items: center; gap: 2.75rem 1.25rem; }
+.hero { position: relative; overflow: hidden; min-height: max(100svh, 40rem); padding: calc(var(--bar) + 1rem) var(--pad) 2.5rem; display: grid; grid-template: "lead lead lead" auto "first cube last" auto "btn btn btn" auto / minmax(0, 1fr) min(34vw, 44svh) minmax(0, 1fr); align-content: center; align-items: center; gap: 2.75rem 1.25rem; }
 #dust { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero > :not(#dust) { position: relative; }
 .lead { grid-area: lead; justify-self: center; max-width: 46ch; text-align: center; }
@@ -45,12 +45,12 @@ h1 span { position: relative; white-space: nowrap; }
 h1 mark, h3 mark { background: linear-gradient(transparent 78%, var(--mark) 0); padding: 0; }
 .first { grid-area: first; }
 .last { grid-area: last; justify-self: end; }
-.cube { grid-area: cube; aspect-ratio: 4 / 3; }
+.cube { grid-area: cube; aspect-ratio: 3 / 4; }
 .cube svg, .cube img { position: absolute; inset: 0; width: 100%; height: 100%; }
 #wire path { fill: none; stroke: var(--blue); stroke-width: 1; vector-effect: non-scaling-stroke; }
 #rosette path, #mini path { fill: none; stroke: var(--blue); stroke-width: 1.5; }
-/* фото с фоном точно закрывает заднюю грань куба: 359×269 из 440×330 */
-.cube img { inset: var(--y) auto auto var(--x); width: 81.6%; height: 81.5%; object-fit: cover; }
+/* фото с фоном точно закрывает заднюю грань куба: 269×359 из 330×440 */
+.cube img { inset: var(--y) auto auto var(--x); width: 81.5%; height: 81.6%; object-fit: cover; }
 .has-photo #rosette { display: none; }
 .ext { position: absolute; left: 0; top: 100%; padding: .1rem .4rem; border: 1px solid var(--blue); border-top: 0; background: #fff; font-size: .75rem; }
 .hero .button { grid-area: btn; justify-self: center; margin-top: .75rem; }
@@ -67,6 +67,9 @@ h1 mark, h3 mark { background: linear-gradient(transparent 78%, var(--mark) 0); 
 .learning { padding: 6rem var(--pad) 0; }
 .learning ul { margin: 2.5rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
 .learning li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 4rem; gap: .75rem 2rem; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--line); font-size: clamp(1rem, 1.6vw, 1.25rem); }
+.skill { display: flex; align-items: center; gap: 1.25rem; }
+.logo { flex: none; width: 3rem; height: 2.5rem; }
+.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .track { height: .75rem; background: var(--line); }
 .track i { display: block; height: 100%; background: var(--blue); }
 .percent { color: var(--blue); font-weight: 700; text-align: right; }

@@ -157,7 +157,14 @@ function render() {
     const fill = el("i"), track = el("span", "track", fill);
     fill.style.width = clamp(x.percent, 0, 100) + "%";
     track.setAttribute("aria-hidden", "true"); // процент рядом написан текстом
-    return el("li", "", el("span", "", rich(x.name)), track, el("span", "percent", x.percent + "%"));
+    const logo = el("span", "logo");
+    if (x.logo) {
+      const img = el("img");
+      img.src = x.logo;
+      img.alt = "";
+      logo.append(img);
+    }
+    return el("li", "", el("span", "skill", logo, el("span", "", rich(x.name))), track, el("span", "percent", x.percent + "%"));
   }));
 
   for (const [key, list] of [["projects", "projectList"], ["uniProjects", "uniProjectList"]]) {
@@ -261,11 +268,11 @@ async function seal() {
 
 /* ---------- Куб: задняя грань следит за курсором ---------- */
 function wire(mx, my) {
-  const W = 439, H = 329, p = 40, x = p - mx * 26, y = p * 0.75 - my * 20;
-  const w = W - p * 2, h = H - p * 1.5;
+  const W = 329, H = 439, p = 30, x = p - mx * 20, y = p * 4 / 3 - my * 26;
+  const w = W - p * 2, h = H - p * 8 / 3;
   // Фото стоит на задней грани и двигается вместе с ней
-  $("cube").style.setProperty("--x", x / 440 * 100 + "%");
-  $("cube").style.setProperty("--y", y / 330 * 100 + "%");
+  $("cube").style.setProperty("--x", x / 330 * 100 + "%");
+  $("cube").style.setProperty("--y", y / 440 * 100 + "%");
   let path = $("wire").firstChild;
   if (!path) $("wire").append(path = document.createElementNS(SVG, "path"));
   path.setAttribute("d", `M1 1H${W}V${H}H1ZM${x} ${y}h${w}v${h}h${-w}ZM1 1L${x} ${y}M${W} 1L${x + w} ${y}M${W} ${H}L${x + w} ${y + h}M1 ${H}L${x} ${y + h}`);
