@@ -225,6 +225,31 @@ const CONTENT = {
       screenshot: true,
       link: "https://cybereks.github.io/ciphers/",
     },
+    {
+      title: {
+        ru: "Сколько продержится пароль?",
+        en: "How long will a password last?",
+        uz: "Parol qancha chidaydi?",
+      },
+      problem: {
+        ru: "Объяснить, почему пароль с большой буквой, годом и восклицательным знаком всё равно слабый.",
+        en: "Explain why a password with a capital letter, a year and an exclamation mark is still weak.",
+        uz: "Bosh harf, yil va undov belgisi bor parol nega baribir kuchsiz ekanini tushuntirish.",
+      },
+      work: {
+        ru: "Страница разбирает придуманный пароль на слабые куски и оценивает время подбора для трёх видов атак. Рядом браузер по-настоящему взламывает учебные хеши SHA-256, а фраза из случайных слов ему не поддаётся. Проект сделан вместе с ИИ-помощником.",
+        en: "The page splits a made-up password into weak pieces and estimates how long three kinds of attack would take. The browser also really breaks practice SHA-256 hashes, while a phrase of random words holds out. Built together with an AI assistant.",
+        uz: "Sahifa oʻylab topilgan parolni kuchsiz boʻlaklarga ajratadi va uch xil hujum uchun topish vaqtini baholaydi. Brauzer oʻquv SHA-256 xeshlarini chindan ham buzadi, tasodifiy soʻzlardan tuzilgan ibora esa bardosh beradi. Loyiha sunʼiy intellekt yordamchisi bilan birga qilingan.",
+      },
+      result: {
+        ru: "На моём компьютере код из 4 цифр подобран за 0,1 секунды, а фраза из шести слов устояла. Введённый пароль никуда не отправляется.",
+        en: "On my computer the 4-digit code was found in 0.1 seconds, while the six-word phrase held out. The password you type is not sent anywhere.",
+        uz: "Kompyuterimda 4 xonali kod 0,1 sekundda topildi, oltita soʻzli ibora esa bardosh berdi. Kiritilgan parol hech qayerga yuborilmaydi.",
+      },
+      image: "passwords.webp",
+      screenshot: true,
+      link: "https://cybereks.github.io/passwords/",
+    },
   ],
 
   // Учёба, курсы, олимпиады, награды: новые сверху
