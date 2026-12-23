@@ -40,34 +40,26 @@ function duration(log) {
   return lang === "uz" ? `${n} ${UZ[unit]}` : new Intl.NumberFormat(lang, { style: "unit", unit, unitDisplay: "long" }).format(n);
 }
 
-/* ---------- Шкала времени: от секунды до возраста Вселенной, логарифмическая ---------- */
-const TICKS = [0, Math.log10(3600), Math.log10(YEAR), Math.log10(100 * YEAR), UNIVERSE];
-function drawChart(box, log) {
+/* ---------- Таблица: способ атаки и время ---------- */
+const SAFE = Math.log10(100 * YEAR); // больше 100 лет считаем надёжным
+function drawTable(box, log) {
   const ui = TEXT[lang];
-  if (!box.firstChild) {
-    const axis = el("div", "axis", ...TICKS.map((x) => { const t = el("span", ""); t.style.left = `${(x / UNIVERSE) * 100}%`; return t; }));
-    axis.setAttribute("aria-hidden", "true");
-    box.append(...ATTACKS.map(() => el("div", "attack", el("p", "who", el("b", ""), el("span", "")), el("div", "track", el("i", "")), el("p", "time"))), axis);
-  }
-  ATTACKS.forEach(([key, rate], i) => {
-    const row = box.children[i], time = log === null ? null : secondsLog(log, rate);
-    row.querySelector("b").textContent = ui.attacks[key][0];
-    row.querySelector(".who span").textContent = ui.attacks[key][1];
-    row.querySelector(".time").textContent = time === null ? "" : duration(time);
-    row.classList.toggle("safe", time !== null && time >= TICKS[3]);
-    row.querySelector("i").style.width = time === null ? "0" : `${Math.max(1, Math.min(100, (time / UNIVERSE) * 100))}%`;
-  });
-  [...box.lastChild.children].forEach((t, i) => { t.textContent = ui.ticks[i]; });
+  box.replaceChildren(el("table", "", el("tbody", "", ...ATTACKS.map(([key, rate]) => {
+    const time = log === null ? null : secondsLog(log, rate), [who, speed] = ui.attacks[key];
+    const th = el("th", "", who, el("small", "", speed));
+    th.scope = "row";
+    return el("tr", "", th, el("td", time === null ? "" : time >= SAFE ? "safe" : "weak", time === null ? "" : duration(time)));
+  }))));
 }
 function renderMeter() {
   const ui = TEXT[lang], value = $("password").value;
   if (!value) {
     $("parts").replaceChildren(el("li", "none", ui.empty));
-    return drawChart($("chart"), null);
+    return drawTable($("chart"), null);
   }
   const { log, parts } = analyse(value);
   $("parts").replaceChildren(...parts.map((p) => el("li", p.kind === "random" ? "good" : "", el("b", "", p.text === " " ? "␣" : p.text), el("span", "", ui.kinds[p.kind]))));
-  drawChart($("chart"), log);
+  drawTable($("chart"), log);
 }
 
 /* ---------- Взлом ---------- */
@@ -96,7 +88,7 @@ function renderLocks() {
     if (!r) out.replaceChildren();
     else if (r.error) out.replaceChildren(el("p", "", ui.nocrypto));
     else if (r.busy) out.replaceChildren(el("p", "big", r.last || "…"), el("p", "", `${ui.tries}: ${num(r.tries)}`));
-    else if (r.found) out.replaceChildren(el("p", "big", r.found), el("p", "", `${ui.tries}: ${num(r.tries)}. ${ui.time}: ${secs} ${ui.ticks[0].slice(2)}`));
+    else if (r.found) out.replaceChildren(el("p", "big", r.found), el("p", "", `${ui.tries}: ${num(r.tries)}. ${ui.time}: ${secs} ${ui.sec}`));
     else out.replaceChildren(el("p", "big", ui.failed(secs)), el("p", "", `${ui.tries}: ${num(r.tries)}. ${ui.phraseNote(duration(6 * Math.log10(7776) - Math.log10(r.tries / (r.ms / 1000))))}`));
   });
 }
@@ -106,7 +98,7 @@ function renderPhrase() {
   const n = Number($("count").value);
   $("countValue").textContent = n;
   $("phrase").textContent = TEXT[lang].demo.slice(0, n).join(" ");
-  drawChart($("phraseChart"), n * Math.log10(7776));
+  drawTable($("phraseChart"), n * Math.log10(7776));
 }
 
 function setLang(next) {

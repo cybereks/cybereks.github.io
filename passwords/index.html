@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Сколько продержится пароль?</title>
-<meta name="description" content="Из каких слабых кусков состоит пароль и за сколько его подберут">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<title>Проверка пароля</title>
+<meta name="description" content="Из чего состоит пароль и за сколько его подберут">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -16,39 +15,39 @@
   <div class="langs" id="langs" role="group" aria-label="Language"></div>
 </header>
 <main>
-  <section class="meter">
+  <section>
     <h1 data-t="title"></h1>
-    <p class="lead" data-t="intro"></p>
+    <p data-t="intro"></p>
     <label for="password" data-t="label"></label>
     <input id="password" type="text" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
     <ul id="parts" aria-live="polite"></ul>
-    <div class="chart" id="chart"></div>
-    <div class="try"><span data-t="tryThese"></span><div id="samples"></div></div>
+    <p class="try"><span data-t="tryThese"></span> <span id="samples"></span></p>
+    <div id="chart"></div>
     <p class="note" data-t="estimate"></p>
   </section>
-  <section class="crack">
+  <section>
     <h2 data-t="crackTitle"></h2>
-    <p class="lead" data-t="crackIntro"></p>
+    <p data-t="crackIntro"></p>
     <div id="locks"></div>
   </section>
-  <section class="phrase">
+  <section>
     <h2 data-t="phraseTitle"></h2>
-    <p class="lead" data-t="phraseIntro"></p>
+    <p data-t="phraseIntro"></p>
     <label for="count"><span data-t="words"></span>: <output id="countValue" for="count"></output></label>
     <input id="count" type="range" min="1" max="8" value="6">
     <p id="phrase"></p>
-    <div class="chart" id="phraseChart"></div>
+    <div id="phraseChart"></div>
     <p class="note" data-t="phraseWarn"></p>
   </section>
-  <section class="rules">
+  <section>
     <h2 data-t="rulesTitle"></h2>
     <ul id="rules"></ul>
   </section>
 </main>
 <footer data-t="note"></footer>
 <noscript>Включите JavaScript. Please enable JavaScript. JavaScript-ni yoqing.</noscript>
-<script src="guess.js?v=1"></script>
-<script src="text.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="guess.js?v=3"></script>
+<script src="text.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

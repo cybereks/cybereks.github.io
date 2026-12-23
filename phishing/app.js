@@ -48,35 +48,24 @@ function parse(value, clues, open) {
   return out;
 }
 
-const HOOK = "M12 0V46a22 22 0 1 0 44 0V34L44 48";
-function hook() {
-  const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
-  s.setAttribute("viewBox", "0 0 70 76");
-  s.setAttribute("class", "hook");
-  s.setAttribute("aria-hidden", "true");
-  p.setAttribute("d", HOOK);
-  s.append(p);
-  return s;
+// Сообщение выглядит как в обычном телефоне или почте
+function drawMessage(m, clues, open) {
+  const ui = TEXT[lang], from = el("b", "", parse(t(m.from), clues, open));
+  if (m.channel === "mail") {
+    return el("article", "mail", el("h2", "", t(m.subject)), el("p", "from", from), el("p", "text", parse(t(m.body), clues, open)));
+  }
+  const top = el("div", "top", from, el("small", "", ui[m.channel]));
+  if (m.channel === "chat") {
+    const face = el("i", "", t(m.from)[0]);
+    face.setAttribute("aria-hidden", "true");
+    top.prepend(face);
+  }
+  return el("article", m.channel, top, el("p", "text", parse(t(m.body), clues, open)));
 }
 
 function renderMessage() {
   const ui = TEXT[lang], m = order[step], answered = step < answers.length, clues = [];
-  const card = el("article", `card ${m.channel}`);
-  card.append(el("p", "from", el("b", "", parse(t(m.from), clues, answered)), el("span", "", ui[m.channel])));
-  if (m.subject) card.append(el("h2", "subject", t(m.subject)));
-  card.append(el("p", "text", parse(t(m.body), clues, answered)));
-
-  const line = el("div", "line" + (answered ? (m.fake ? " caught" : " free") : ""), card);
-  if (answered && m.fake) line.append(hook());
-
-  const side = el("div", "side",
-    el("h1", "", ui.title), el("p", "intro", ui.intro));
-  const track = el("div", "track");
-  track.setAttribute("aria-hidden", "true");
-  order.forEach((x, i) => track.append(el("i", i < answers.length ? (answers[i] === x.fake ? "ok" : "bad") : i === step ? "now" : "")));
-  side.append(el("p", "count", ui.progress(step + 1, order.length)), track);
-
-  const known = el("p", "known", el("b", "", ui.known + ": "), t(m.known));
+  const message = drawMessage(m, clues, answered);
   const act = el("div", "act");
   if (!answered) {
     act.append(button("fake", ui.fake, () => answer(true)), button("real", ui.real, () => answer(false)));
@@ -87,11 +76,13 @@ function renderMessage() {
     head.tabIndex = -1;
     act.className = "review";
     act.append(head, el("ol", "", ...clues.map((c) => el("li", "", c))),
-      el("p", "advice", el("b", "", ui.todo + ". "), t(m.advice)),
+      el("p", "", el("b", "", ui.todo + ". "), t(m.advice)),
       button("next", step + 1 < order.length ? ui.next : ui.finish, next));
+    if (!m.fake) message.classList.add("true");
   }
-  $("main").className = "play";
-  $("main").replaceChildren(side, el("div", "stage", known, line, act));
+  $("main").replaceChildren(el("h1", "", ui.title), el("p", "", ui.intro),
+    el("p", "count", ui.progress(step + 1, order.length)),
+    el("p", "known", el("b", "", ui.known + ": "), t(m.known)), message, act);
 }
 
 function renderResult() {
@@ -105,12 +96,12 @@ function renderResult() {
     return el("li", ok ? "ok" : "bad", el("b", "", ok ? ui.right : ui.wrong),
       el("span", "", `${plain(t(m.from)).replace(/ <.*/, "")}: ${m.fake ? ui.isFake : ui.isReal}`));
   }));
-  $("main").className = "result";
   $("main").replaceChildren(
-    el("section", "score", head, el("p", "", verdict), button("next", ui.again, start)),
-    el("section", "", el("h2", "", ui.rules), el("ol", "", ...ui.list.map((r) => el("li", "", r))),
-      el("div", "late", el("h2", "", ui.late), el("p", "", ui.lateText))),
-    el("section", "", el("h2", "", ui.answers), list));
+    head, el("p", "", verdict),
+    el("h2", "", ui.answers), list,
+    el("h2", "", ui.rules), el("ul", "", ...ui.list.map((r) => el("li", "", r))),
+    el("p", "", el("b", "", ui.late + " "), ui.lateText),
+    button("next", ui.again, start));
 }
 const plain = (s) => s.replace(/\{\{(.+?)\|.+?\}\}/g, "$1");
 

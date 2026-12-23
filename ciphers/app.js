@@ -132,6 +132,19 @@ function renderRsa() {
   $("rsaSay").textContent = rsaBroken ? ui.cracked(factor(k.n), k.d) : "";
 }
 
+/* ---------- Вкладки: адрес #aes сразу открывает нужную ---------- */
+function showTab() {
+  const tabs = [...$("tabs").children];
+  const open = tabs.find((a) => a.hash === location.hash) ?? tabs[0];
+  for (const a of tabs) {
+    if (a === open) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+    $("tab-" + a.hash.slice(1)).hidden = a !== open;
+  }
+}
+addEventListener("hashchange", () => { showTab(); scrollTo(0, 0); });
+showTab();
+
 /* ---------- Язык ---------- */
 function setLang(next) {
   const old = TEXT[lang], ui = TEXT[next];

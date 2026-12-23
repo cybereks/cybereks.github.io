@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Мастерская шифров</title>
-<meta name="description" content="Цезарь, AES и RSA: зашифруй, взломай и сравни">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<title>Шифры</title>
+<meta name="description" content="Шифр Цезаря, AES и RSA: зашифровать и взломать">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -16,10 +15,17 @@
   <div class="langs" id="langs" role="group" aria-label="Language"></div>
 </header>
 <main>
-  <section class="caesar">
+  <h1 data-t="title"></h1>
+  <p data-t="intro"></p>
+  <nav id="tabs">
+    <a href="#caesar" data-t="caesarTitle"></a>
+    <a href="#crack" data-t="crackTitle"></a>
+    <a href="#aes">AES</a>
+    <a href="#rsa">RSA</a>
+    <a href="#compare" data-t="sumTitle"></a>
+  </nav>
+  <section id="tab-caesar">
     <div>
-      <h1 data-t="title"></h1>
-      <p class="lead" data-t="intro"></p>
       <label for="text" data-t="text"></label>
       <input id="text" type="text" maxlength="60" autocomplete="off">
       <label for="shift"><span data-t="shift"></span>: <output id="shiftValue" for="shift"></output></label>
@@ -34,18 +40,16 @@
     <p class="note" data-t="caesarNote"></p>
   </section>
 
-  <section class="crack">
-    <h2 data-t="crackTitle"></h2>
-    <p class="lead" data-t="crackIntro"></p>
+  <section id="tab-crack">
+    <p data-t="crackIntro"></p>
     <h3 class="small" data-t="caught"></h3>
     <p class="cipher" id="caught"></p>
     <div class="status"><p id="crackSay" role="status"></p><button type="button" id="another" data-t="another"></button></div>
     <ol id="options"></ol>
   </section>
 
-  <section class="aes">
-    <h2 data-t="aesTitle"></h2>
-    <p class="lead" data-t="aesIntro"></p>
+  <section id="tab-aes">
+    <p data-t="aesIntro"></p>
     <div class="two">
       <div>
         <label for="message" data-t="message"></label>
@@ -66,9 +70,8 @@
     <p class="note" data-t="aesNote"></p>
   </section>
 
-  <section class="rsa">
-    <h2 data-t="rsaTitle"></h2>
-    <p class="lead" data-t="rsaIntro"></p>
+  <section id="tab-rsa">
+    <p data-t="rsaIntro"></p>
     <div class="fields">
       <div><label for="p" data-t="p"></label><select id="p"></select></div>
       <div><label for="q" data-t="q"></label><select id="q"></select></div>
@@ -81,15 +84,14 @@
     <p class="note" data-t="rsaNote"></p>
   </section>
 
-  <section class="sum">
-    <h2 data-t="sumTitle"></h2>
+  <section id="tab-compare">
     <div class="scroll" id="sumTable"></div>
   </section>
 </main>
 <footer data-t="note"></footer>
 <noscript>Включите JavaScript. Please enable JavaScript. JavaScript-ni yoqing.</noscript>
-<script src="crypto.js?v=1"></script>
-<script src="text.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="crypto.js?v=3"></script>
+<script src="text.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
