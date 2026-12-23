@@ -246,7 +246,7 @@ const CONTENT = {
         en: "On my computer the 4-digit code was found in 0.1 seconds, while the six-word phrase held out. The password you type is not sent anywhere.",
         uz: "Kompyuterimda 4 xonali kod 0,1 sekundda topildi, oltita soʻzli ibora esa bardosh berdi. Kiritilgan parol hech qayerga yuborilmaydi.",
       },
-      image: "passwords.webp",
+      image: "passwords.webp?v=2",
       screenshot: true,
       link: "https://cybereks.github.io/passwords/",
     },
