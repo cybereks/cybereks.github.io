@@ -200,6 +200,31 @@ const CONTENT = {
       // Кнопка «Запросить файл»: открывает письмо владельцу. Самого файла на сайте нет
       request: "ergasevkamran@gmail.com",
     },
+    {
+      title: {
+        ru: "Мастерская шифров",
+        en: "Cipher workshop",
+        uz: "Shifrlar ustaxonasi",
+      },
+      problem: {
+        ru: "Показать, как работают шифры и почему одни ломаются за мгновение, а другие защищают сайты.",
+        en: "Show how ciphers work and why some break in an instant while others protect websites.",
+        uz: "Shifrlar qanday ishlashini va nega baʼzilari bir zumda buzilib, boshqalari saytlarni himoya qilishini koʻrsatish.",
+      },
+      work: {
+        ru: "Диск Цезаря, который можно вращать, и взлом этого шифра перебором. Настоящее шифрование AES-256 с паролем. RSA на маленьких числах: видно, как создаются ключи и как их взламывают. Проект сделан вместе с ИИ-помощником.",
+        en: "A Caesar disc you can turn, and breaking that cipher by trying every key. Real AES-256 encryption with a password. RSA with small numbers, showing how keys are made and broken. Built together with an AI assistant.",
+        uz: "Aylantirsa boʻladigan Sezar diski va bu shifrni barcha kalitlarni sinab buzish. Parol bilan haqiqiy AES-256 shifrlash. Kichik sonlardagi RSA: kalitlar qanday yaratilishi va buzilishi koʻrinadi. Loyiha sunʼiy intellekt yordamchisi bilan birga qilingan.",
+      },
+      result: {
+        ru: "Работает в браузере на трёх языках, данные никуда не отправляются. Шифрование AES сверено с библиотекой OpenSSL.",
+        en: "Runs in the browser in three languages, and no data is sent anywhere. The AES encryption was checked against the OpenSSL library.",
+        uz: "Brauzerda uch tilda ishlaydi, maʼlumotlar hech qayerga yuborilmaydi. AES shifrlashi OpenSSL kutubxonasi bilan solishtirib tekshirilgan.",
+      },
+      image: "ciphers.webp",
+      screenshot: true,
+      link: "https://cybereks.github.io/ciphers/",
+    },
   ],
 
   // Учёба, курсы, олимпиады, награды: новые сверху

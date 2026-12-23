@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Мастерская шифров</title>
+<meta name="description" content="Цезарь, AES и RSA: зашифруй, взломай и сравни">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <a href="../" data-t="back"></a>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+</header>
+<main>
+  <section class="caesar">
+    <div>
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="intro"></p>
+      <label for="text" data-t="text"></label>
+      <input id="text" type="text" maxlength="60" autocomplete="off">
+      <label for="shift"><span data-t="shift"></span>: <output id="shiftValue" for="shift"></output></label>
+      <input id="shift" type="range" min="0" max="32" value="3">
+      <h2 class="small" data-t="result"></h2>
+      <p class="cipher" id="caesarOut" aria-live="polite"></p>
+    </div>
+    <figure>
+      <svg id="wheel" viewBox="0 0 400 400" role="img"></svg>
+      <figcaption data-t="wheelNote"></figcaption>
+    </figure>
+    <p class="note" data-t="caesarNote"></p>
+  </section>
+
+  <section class="crack">
+    <h2 data-t="crackTitle"></h2>
+    <p class="lead" data-t="crackIntro"></p>
+    <h3 class="small" data-t="caught"></h3>
+    <p class="cipher" id="caught"></p>
+    <div class="status"><p id="crackSay" role="status"></p><button type="button" id="another" data-t="another"></button></div>
+    <ol id="options"></ol>
+  </section>
+
+  <section class="aes">
+    <h2 data-t="aesTitle"></h2>
+    <p class="lead" data-t="aesIntro"></p>
+    <div class="two">
+      <div>
+        <label for="message" data-t="message"></label>
+        <input id="message" type="text" maxlength="200" autocomplete="off">
+        <label for="pass" data-t="pass"></label>
+        <input id="pass" type="text" maxlength="100" autocomplete="off" spellcheck="false">
+        <button type="button" id="encrypt" data-t="encrypt"></button>
+      </div>
+      <div>
+        <h3 class="small" data-t="encrypted"></h3>
+        <p class="cipher long" id="aesOut"></p>
+        <label for="pass2" data-t="decryptPass"></label>
+        <input id="pass2" type="text" maxlength="100" autocomplete="off" spellcheck="false">
+        <div class="buttons"><button type="button" id="decrypt" data-t="decrypt"></button><button type="button" id="spoil" class="plain" data-t="spoil"></button></div>
+        <p id="aesSay" class="say" role="status"></p>
+      </div>
+    </div>
+    <p class="note" data-t="aesNote"></p>
+  </section>
+
+  <section class="rsa">
+    <h2 data-t="rsaTitle"></h2>
+    <p class="lead" data-t="rsaIntro"></p>
+    <div class="fields">
+      <div><label for="p" data-t="p"></label><select id="p"></select></div>
+      <div><label for="q" data-t="q"></label><select id="q"></select></div>
+      <div><label for="word" data-t="word"></label><input id="word" type="text" maxlength="8" autocomplete="off"></div>
+    </div>
+    <dl id="keys"></dl>
+    <div class="scroll" id="rsaTable"></div>
+    <button type="button" id="crackRsa" data-t="crackRsa"></button>
+    <p id="rsaSay" class="say" role="status"></p>
+    <p class="note" data-t="rsaNote"></p>
+  </section>
+
+  <section class="sum">
+    <h2 data-t="sumTitle"></h2>
+    <div class="scroll" id="sumTable"></div>
+  </section>
+</main>
+<footer data-t="note"></footer>
+<noscript>Включите JavaScript. Please enable JavaScript. JavaScript-ni yoqing.</noscript>
+<script src="crypto.js?v=1"></script>
+<script src="text.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
