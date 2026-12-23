@@ -168,6 +168,7 @@ function render() {
       const img = el("img");
       img.src = p.image;
       img.alt = plain(p.title);
+      if (p.screenshot) box.classList.add("wide");
       box.append(img);
     }
     d.append(box);
@@ -416,7 +417,8 @@ function nextMood() {
   if (calm.matches) return setMood("idle", null, 60000);
   const dice = Math.random();
   if (cat.mood !== "walk") walk(Math.random() * roomFor());
-  else if (dice < 0.6) setMood("eat", "eat", 5000);
+  else if (dice < 0.35) setMood("eat", "eat", 5000);
+  else if (dice < 0.7) setMood("code", "code", 6000);
   else setMood("sleep", "sleep", 9000);
 }
 function hearts() {
@@ -428,19 +430,27 @@ function hearts() {
     $("byte").append(h);
   }
 }
+function pet(phrase) {
+  setMood("happy", phrase, 2200);
+  if (!calm.matches) hearts();
+}
+// Как в программе: правая кнопка гладит и мирит
+$("byte").addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  cat.clicks = [];
+  halt();
+  pet("pet");
+});
 $("byte").addEventListener("click", () => {
   const now = Date.now(), slept = cat.mood === "sleep";
   if (cat.mood === "sulk") return;
-  cat.clicks = [...cat.clicks.filter((t0) => now - t0 < 2500), now];
+  cat.clicks = [...cat.clicks.filter((t0) => now - t0 < 1200), now];
   halt();
-  if (cat.clicks.length > 4) { // слишком много кликов: обижается
+  if (cat.clicks.length >= 3) { // слишком много кликов: обижается
     cat.clicks = [];
-    return setMood("sulk", "sulk", 4500);
+    return setMood("sulk", "sulk", 4000);
   }
-  setMood("idle", null, 2200);
-  void $("byte").offsetWidth; // перезапуск анимации прыжка
-  setMood("happy", slept ? "wake" : "pet", 2200);
-  if (!calm.matches) hearts();
+  pet(slept ? "wake" : "pet");
 });
 new IntersectionObserver(([e]) => {
   cat.awake = e.isIntersecting;

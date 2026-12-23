@@ -57,9 +57,9 @@ const CONTENT = {
         uz: "Ish stolida yashaydigan va insonga javob qaytaradigan kichik virtual hamroh yaratish.",
       },
       work: {
-        ru: "Пиксельный котик в чёрном худи гуляет по экрану, радуется, когда его гладят, и обижается, если нажимать слишком часто. Он отдыхает в коробке, ест рыбу и засыпает, а разбудить его можно одной кнопкой. Версия для Windows работает на Python.",
-        en: "A pixel-art cat in a black hoodie walks around the screen, enjoys being petted and sulks if clicked too often. It rests in its box, eats fish and falls asleep, and one button wakes it up. The Windows version runs on Python.",
-        uz: "Qora hudili pixel-art mushukcha ekranda sayr qiladi, silansa quvonadi, koʻp bosilsa arazlaydi. U qutisida dam oladi, baliq yeydi va uxlaydi, bir tugma bilan uni uygʻotish mumkin. Windows versiyasi Python yordamida ishlaydi.",
+        ru: "Пиксельный котик в чёрном худи гуляет по экрану, радуется, когда его гладят, и обижается, если нажимать слишком часто. Он отдыхает в коробке, ест рыбу и засыпает, а разбудить его можно одной кнопкой. Версия для Windows написана на Python.",
+        en: "A pixel-art cat in a black hoodie walks around the screen, enjoys being petted and sulks if clicked too often. It rests in its box, eats fish and falls asleep, and one button wakes it up. The Windows version is written in Python.",
+        uz: "Qora hudili pixel-art mushukcha ekranda sayr qiladi, silansa quvonadi, koʻp bosilsa arazlaydi. U qutisida dam oladi, baliq yeydi va uxlaydi, bir tugma bilan uni uygʻotish mumkin. Windows versiyasi Python tilida yozilgan.",
       },
       result: {
         ru: "Готовы первые тестовые версии для Windows и Chrome. Сейчас развиваю движения, эмоции и возможности котика и собираю отзывы.",
@@ -67,7 +67,57 @@ const CONTENT = {
         uz: "Windows va Chrome uchun dastlabki sinov versiyalari tayyor. Hozir mushukchaning harakatlari, hissiyotlari va imkoniyatlarini rivojlantiryapman hamda fikr-mulohazalar yigʻyapman.",
       },
       image: "byte.png",
-      link: "", // например "https://github.com/логин/проект" или ссылка на канал
+      link: "", // появится, когда код BYTE будет на GitHub
+    },
+    {
+      title: {
+        ru: "Catmail, приглашения и письма с котиками",
+        en: "Catmail, invitations and letters with cats",
+        uz: "Catmail, mushukchali taklifnoma va xatlar",
+      },
+      problem: {
+        ru: "Помочь красиво пригласить на свидание, признаться в любви или поздравить близкого человека.",
+        en: "Help people invite someone on a date, say \"I love you\" or congratulate someone close in a beautiful way.",
+        uz: "Uchrashuvga chiroyli taklif qilish, sevgi izhor etish yoki yaqin insonni tabriklashga yordam berish.",
+      },
+      work: {
+        ru: "Веб-сервис с каталогом шаблонов: приглашение с ответом, признание, письмо с таймером до встречи. Можно изменить текст, котиков, детали и анимацию, а потом отправить письмо одной ссылкой.",
+        en: "A web service with a template catalogue: an invitation with a reply, a love letter, a countdown to the next meeting. You can change the text, cats, details and animation, then send the letter as a single link.",
+        uz: "Shablonlar katalogiga ega veb-xizmat: javobli taklifnoma, sevgi izhori, uchrashuvgacha taymerli xat. Matn, mushukchalar, detallar va animatsiyani oʻzgartirib, xatni bitta havola orqali yuborish mumkin.",
+      },
+      result: {
+        ru: "Сайт работает, его можно открыть и попробовать.",
+        en: "The site is live and open to try.",
+        uz: "Sayt ishlayapti, uni ochib sinab koʻrish mumkin.",
+      },
+      image: "catmail.webp",
+      screenshot: true,
+      link: "https://catmail-letters.heroicmalt32.chatgpt.site/",
+    },
+    {
+      title: {
+        ru: "Блик, домашняя фотобудка",
+        en: "Blik, a photo booth at home",
+        uz: "Blik, uydagi fotobudka",
+      },
+      problem: {
+        ru: "Сделать фотобудку, для которой нужны только браузер и камера.",
+        en: "Make a photo booth that needs only a browser and a camera.",
+        uz: "Faqat brauzer va kamera kerak boʻladigan fotobudka yaratish.",
+      },
+      work: {
+        ru: "Пока играет музыка, сайт по таймеру делает восемь снимков и собирает их в две фотополоски. Есть цветной и чёрно-белый режимы, полоски можно скачать в PNG. Снимки остаются в браузере пользователя.",
+        en: "While music plays, the site takes eight timed shots and arranges them into two photo strips. There are colour and black-and-white modes, and the strips download as PNG. The photos stay in the user's browser.",
+        uz: "Musiqa yangrayotganda sayt taymer boʻyicha sakkizta surat oladi va ularni ikkita foto-tasmaga joylaydi. Rangli va oq-qora rejimlar bor, tasmalarni PNG formatida yuklab olish mumkin. Suratlar foydalanuvchi brauzerida qoladi.",
+      },
+      result: {
+        ru: "Сайт работает, его можно попробовать даже без камеры.",
+        en: "The site is live, and you can try it even without a camera.",
+        uz: "Sayt ishlayapti, uni kamerasiz ham sinab koʻrish mumkin.",
+      },
+      image: "blik.webp",
+      screenshot: true,
+      link: "https://blik-photobooth.silvertoffee4.chatgpt.site/",
     },
   ],
 
@@ -105,7 +155,7 @@ const CONTENT = {
 const UI = {
   ru: {
     page: "портфолио", ai: "Разработка с ИИ",
-    byte: { label: "Погладить котика BYTE", hello: "Погладь меня!", pet: "Мур!", sulk: "Всё, я обиделся", eat: "Ням!", sleep: "Zzz", wake: "Я не спал!" }, educationNav: "Учёба", skip: "Перейти к содержанию", contactMe: "Связаться со мной", close: "Закрыть", hash: "Узор SHA-256",
+    byte: { label: "Погладить котика BYTE", hello: "Погладь меня!", pet: "Мур!", sulk: "Всё, я обиделся", eat: "Ням!", sleep: "Zzz", wake: "Я не спал!", code: "Пишу код" }, educationNav: "Учёба", skip: "Перейти к содержанию", contactMe: "Связаться со мной", close: "Закрыть", hash: "Узор SHA-256",
     about: "Обо мне", projects: "Проекты", education: "Учёба и достижения", goals: "Цели", contacts: "Контакты",
     problem: "Задача", work: "Что сделано", result: "Результат", open: "Открыть проект",
     sealLabel: "Текст, из которого построен узор",
@@ -113,7 +163,7 @@ const UI = {
   },
   en: {
     page: "portfolio", ai: "Building with AI",
-    byte: { label: "Pet BYTE the cat", hello: "Pet me!", pet: "Purr!", sulk: "Hmph, I'm upset", eat: "Yum!", sleep: "Zzz", wake: "I wasn't asleep!" }, educationNav: "Education", skip: "Skip to content", contactMe: "Contact me", close: "Close", hash: "SHA-256 pattern",
+    byte: { label: "Pet BYTE the cat", hello: "Pet me!", pet: "Purr!", sulk: "Hmph, I'm upset", eat: "Yum!", sleep: "Zzz", wake: "I wasn't asleep!", code: "Coding" }, educationNav: "Education", skip: "Skip to content", contactMe: "Contact me", close: "Close", hash: "SHA-256 pattern",
     about: "About me", projects: "Projects", education: "Education and achievements", goals: "Goals", contacts: "Contacts",
     problem: "Problem", work: "What I did", result: "Result", open: "Open project",
     sealLabel: "Text that draws this pattern",
@@ -121,7 +171,7 @@ const UI = {
   },
   uz: {
     page: "portfolio", ai: "AI bilan dasturlash",
-    byte: { label: "BYTE mushukchani silash", hello: "Meni sila!", pet: "Mirr!", sulk: "Boʻldi, arazladim", eat: "Mazali!", sleep: "Zzz", wake: "Uxlamagandim!" }, educationNav: "Taʼlim", skip: "Asosiy qismga oʻtish", contactMe: "Men bilan bogʻlanish", close: "Yopish", hash: "SHA-256 naqshi",
+    byte: { label: "BYTE mushukchani silash", hello: "Meni sila!", pet: "Mirr!", sulk: "Boʻldi, arazladim", eat: "Mazali!", sleep: "Zzz", wake: "Uxlamagandim!", code: "Kod yozyapman" }, educationNav: "Taʼlim", skip: "Asosiy qismga oʻtish", contactMe: "Men bilan bogʻlanish", close: "Yopish", hash: "SHA-256 naqshi",
     about: "Men haqimda", projects: "Loyihalar", education: "Taʼlim va yutuqlar", goals: "Maqsadlar", contacts: "Aloqa",
     problem: "Muammo", work: "Nima qilindi", result: "Natija", open: "Loyihani ochish",
     sealLabel: "Naqsh shu matndan chizilgan",
