@@ -148,6 +148,31 @@ const CONTENT = {
       screenshot: true,
       link: "https://ids-ips-tarmoq-nazorati.heroicmalt32.chatgpt.site/",
     },
+    {
+      title: {
+        ru: "Распознай фишинг: тренажёр",
+        en: "Spot the phish: a training tool",
+        uz: "Fishingni aniqlang: trenajyor",
+      },
+      problem: {
+        ru: "Научить обычных людей замечать обман в SMS, мессенджерах и почте до того, как они отправят данные.",
+        en: "Teach ordinary people to notice scams in SMS, messengers and email before they give their details away.",
+        uz: "Oddiy odamlarga SMS, messenjer va pochtadagi aldovni maʼlumotlarini yuborishdan oldin payqashni oʻrgatish.",
+      },
+      work: {
+        ru: "Восемь учебных сообщений: пять обманных и три настоящих. После каждого ответа тренажёр подсвечивает признаки, объясняет их и советует, что делать. Проект сделан вместе с ИИ-помощником.",
+        en: "Eight training messages: five scams and three real ones. After each answer the tool highlights the signs, explains them and says what to do. Built together with an AI assistant.",
+        uz: "Sakkizta oʻquv xabari: beshtasi aldov, uchtasi haqiqiy. Har bir javobdan keyin trenajyor belgilarni ajratib koʻrsatadi, tushuntiradi va nima qilishni maslahat beradi. Loyiha sunʼiy intellekt yordamchisi bilan birga qilingan.",
+      },
+      result: {
+        ru: "Работает в браузере на трёх языках. Компании вымышлены, ответы никуда не отправляются.",
+        en: "Runs in the browser in three languages. The companies are made up and answers are not sent anywhere.",
+        uz: "Brauzerda uch tilda ishlaydi. Kompaniyalar oʻylab topilgan, javoblar hech qayerga yuborilmaydi.",
+      },
+      image: "phishing.webp",
+      screenshot: true,
+      link: "https://cybereks.github.io/phishing/",
+    },
   ],
 
   // Учёба, курсы, олимпиады, награды: новые сверху
