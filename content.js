@@ -173,6 +173,31 @@ const CONTENT = {
       screenshot: true,
       link: "https://cybereks.github.io/phishing/",
     },
+    {
+      title: {
+        ru: "Сеть этажа в Cisco Packet Tracer",
+        en: "Floor network in Cisco Packet Tracer",
+        uz: "Cisco Packet Tracerʼda qavat tarmogʻi",
+      },
+      problem: {
+        ru: "Спроектировать сеть для этажа учебного корпуса, где компьютеры получают адреса автоматически.",
+        en: "Design a network for one floor of a university building where computers get their addresses automatically.",
+        uz: "Oʻquv binosining bir qavati uchun kompyuterlar manzilni avtomatik oladigan tarmoqni loyihalash.",
+      },
+      work: {
+        ru: "Модель сети: роутер Cisco 2901, пять коммутаторов 2960, сервер и 42 компьютера. Центральный коммутатор соединяет роутер, сервер и четыре группы кабинетов. DHCP настроен на роутере, часть адресов зарезервирована для оборудования, у сервера постоянный адрес.",
+        en: "A network model with a Cisco 2901 router, five 2960 switches, a server and 42 computers. The central switch connects the router, the server and four groups of rooms. DHCP runs on the router, some addresses are reserved for equipment, and the server has a fixed address.",
+        uz: "Tarmoq modeli: Cisco 2901 routeri, beshta 2960 kommutatori, server va 42 ta kompyuter. Markaziy kommutator router, server va toʻrt guruh xonalarni bogʻlaydi. DHCP routerda sozlangan, manzillarning bir qismi qurilmalar uchun ajratilgan, serverning manzili doimiy.",
+      },
+      result: {
+        ru: "В модели все 42 компьютера получили адреса по DHCP. Здесь показана упрощённая схема: номера кабинетов и адреса скрыты из соображений безопасности.",
+        en: "In the model all 42 computers received addresses over DHCP. The diagram here is simplified: room numbers and addresses are left out for security.",
+        uz: "Modelda barcha 42 ta kompyuter DHCP orqali manzil oldi. Bu yerda soddalashtirilgan sxema koʻrsatilgan: xona raqamlari va manzillar xavfsizlik uchun yashirilgan.",
+      },
+      image: "network.svg",
+      screenshot: true,
+      link: "",
+    },
   ],
 
   // Учёба, курсы, олимпиады, награды: новые сверху
