@@ -56,7 +56,7 @@ const CONTENT = {
       logo: "logos/cisco.svg",
       percent: 20,
     },
-    { name: { ru: "Английский язык", en: "English", uz: "Ingliz tili" }, percent: 10 },
+    { name: { ru: "Английский язык", en: "English", uz: "Ingliz tili" }, logo: "logos/english.svg", percent: 10 },
   ],
 
   projects: [
