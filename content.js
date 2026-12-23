@@ -74,11 +74,11 @@ const CONTENT = {
   // Учёба, курсы, олимпиады, награды: новые сверху
   education: [
     {
-      when: "2026",
+      when: { ru: "с 2026", en: "Since 2026", uz: "2026-yildan" },
       what: {
-        ru: "Британская программа, направление «Информационная безопасность»",
-        en: "British programme, Information Security",
-        uz: "Britaniya dasturi, Axborot xavfsizligi yoʻnalishi",
+        ru: "Ташкентский архитектурно-строительный университет (TAQU), британская программа, направление «Информационная безопасность»",
+        en: "Tashkent University of Architecture and Civil Engineering (TAQU), British programme, Information Security",
+        uz: "Toshkent arxitektura-qurilish universiteti (TAQU), Britaniya dasturi, Axborot xavfsizligi yoʻnalishi",
       },
     },
   ],
